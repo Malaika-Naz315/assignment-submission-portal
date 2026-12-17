@@ -1,6 +1,11 @@
+
 pipeline {
     agent {
         label 'fa23-bai-063-agent'
+    }
+
+    environment {
+        RECEIVER_URL = 'http://host.docker.internal:5001/report'
     }
 
     stages {
@@ -34,6 +39,13 @@ pipeline {
             steps {
                 echo 'FA23-BAI-063 DevOps Assignment 3 Completed Successfully!'
             }
+        }
+    }
+
+    post {
+        always {
+            archiveArtifacts artifacts: 'report-out/**',
+                             allowEmptyArchive: true
         }
     }
 }
